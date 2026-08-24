@@ -49,7 +49,7 @@ What happens:
 1. Waits for the agent to go idle, then flattens the current branch into one transcript: user + assistant text, thinking blocks dropped, tool calls/results dropped, compaction summaries kept.
 2. If the transcript is over ~25k tokens, asks before continuing.
 3. Creates a new session whose first message *is* the transcript.
-4. Sends a kickoff message — the agent picks up where it left off in the clean session.
+4. Waits for your next message — nothing is sent automatically.
 
 The old session remains on disk; `/resume` still finds it.
 

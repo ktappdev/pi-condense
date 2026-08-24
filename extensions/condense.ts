@@ -70,12 +70,6 @@ export default function (pi: ExtensionAPI) {
         if (!proceed) return;
       }
 
-      const kickoff =
-        "The message above is the flattened transcript of a previous conversation. " +
-        "You are the same assistant continuing that work. " +
-        "Pick up where it left off: if a task was open, resume it; " +
-        "otherwise briefly state where things stand and await direction.";
-
       const result = await ctx.newSession({
         parentSession: ctx.sessionManager.getSessionFile(),
         setup: (sm) => {
@@ -84,10 +78,6 @@ export default function (pi: ExtensionAPI) {
             content: [{ type: "text", text: transcript }],
             timestamp: Date.now(),
           });
-        },
-        withSession: async (replacementCtx) => {
-          await replacementCtx.sendUserMessage(kickoff);
-          replacementCtx.ui.notify("Condensed into new session", "info");
         },
       });
 
